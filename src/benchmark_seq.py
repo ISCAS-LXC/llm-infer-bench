@@ -15,7 +15,7 @@ PROMPTS = [
     "What is quantization in large language model inference?",
 ]
 
-MAX_TOKENS = 32
+MAX_TOKENS = 128
 TEMPERATURE = 0.0
 NUM_ROUNDS = 3
 
