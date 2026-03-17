@@ -1,7 +1,6 @@
+import argparse
 import json
 import math
-
-INPUT = "/home/dongfeng/llm-infer-bench/results/benchmark_seq.jsonl"
 
 
 def percentile(sorted_values, p):
@@ -13,8 +12,12 @@ def percentile(sorted_values, p):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True)
+    args = parser.parse_args()
+
     records = []
-    with open(INPUT, "r", encoding="utf-8") as f:
+    with open(args.input, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
@@ -27,6 +30,7 @@ def main():
     total_latency = sum(latencies)
     total_completion_tokens = sum(completion_tokens)
 
+    print(f"input_file: {args.input}")
     print(f"num_requests: {len(records)}")
     print(f"avg_latency_seconds: {total_latency / len(latencies):.4f}")
     print(f"min_latency_seconds: {min(latencies):.4f}")
